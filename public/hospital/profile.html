@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital profile · HealthBridge</title>
+  <link rel="stylesheet" href="hospital.css">
+</head>
+<body>
+  <main>
+    <h1 id="title">Hospital profile</h1>
+    <p id="status" class="status" role="status" hidden></p>
+    <p id="loadMessage" class="form-message" role="alert"></p>
+
+    <form id="profileForm" novalidate hidden>
+      <div class="row">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" readonly>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" readonly>
+        </div>
+      </div>
+      <p class="hint">Username and email can't be changed.</p>
+
+      <div class="field">
+        <label for="hospital_name">Hospital name</label>
+        <input id="hospital_name" name="hospital_name" maxlength="150" required>
+        <small class="field-error" data-for="hospital_name"></small>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="telephone">Phone <span class="optional">(optional)</span></label>
+          <input id="telephone" name="telephone" type="tel" maxlength="30">
+          <small class="field-error" data-for="telephone"></small>
+        </div>
+        <div class="field">
+          <label for="webpage">Website <span class="optional">(optional)</span></label>
+          <input id="webpage" name="webpage" type="url" maxlength="255" placeholder="https://">
+          <small class="field-error" data-for="webpage"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <input id="address" name="address" maxlength="150" required>
+        <small class="field-error" data-for="address"></small>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" name="city" maxlength="50" required>
+          <small class="field-error" data-for="city"></small>
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <input id="country" name="country" maxlength="50" required>
+          <small class="field-error" data-for="country"></small>
+        </div>
+      </div>
+
+      <h2>Change password <span class="optional">(optional)</span></h2>
+      <div class="row">
+        <div class="field">
+          <label for="current_password">Current password</label>
+          <input id="current_password" name="current_password" type="password" autocomplete="current-password">
+          <small class="field-error" data-for="current_password"></small>
+        </div>
+        <div class="field">
+          <label for="new_password">New password</label>
+          <input id="new_password" name="new_password" type="password" maxlength="64" autocomplete="new-password">
+          <small class="field-error" data-for="new_password"></small>
+        </div>
+      </div>
+
+      <button type="submit">Save changes</button>
+      <p id="formMessage" class="form-message" role="status"></p>
+    </form>
+  </main>
+
+  <script src="js/hospitalRules.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

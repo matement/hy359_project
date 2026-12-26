@@ -1,10 +1,11 @@
-# Ready-made code and AI help (database part, goal B1)
+# Ready-made code and AI help (Person B: goals B1, B2)
 
 ## Packages
 
 | Package | Version | Used for | Why |
 |---|---|---|---|
 | `mysql2` | ^3.14.1 | Connecting to MySQL, parameterized queries (`?` placeholders) | Already used by the course code (`course_db/`), so we kept it |
+| `express` | ^5.3.0 | Web server and routes (B2: `routes/hospitals.js`, `dev-server.js`) | The framework agreed in the work split |
 
 No other package was added. Password hashing uses Node's **built-in** `crypto` module
 (`crypto.scrypt`, `crypto.randomBytes`, `crypto.timingSafeEqual`), so it needs no install.
@@ -32,6 +33,13 @@ An AI assistant (Claude, by Anthropic) was used for goal B1:
   `seedData.js`, `seed.js`, `check.js`, `passwords.js`, `bloodTypes.js`), `README.md`, and these two docs.
 - **Helped with:** reading the course database and finding what was missing, proposing the schema changes
   (we made the final decisions), inventing the test data, and running the checks.
+
+And for goal B2 (hospital sign-up and profile):
+
+- **Wrote:** the first version of `routes/hospitals.js`, `public/hospital/` (pages, CSS, `hospitalRules.js`,
+  `forms.js`, `signup.js`, `profile.js`), `dev-server.js`, and the temporary fakes `middleware/auth.js`,
+  `middleware/errors.js`, `services/geocode.js` (A replaces these with the real ones).
+- **Helped with:** choosing the validation rules and testing the endpoints (24 checks).
 - **Not used for:** any other part of the project so far.
 
 We reviewed, ran and tested all of this code, and can explain it.

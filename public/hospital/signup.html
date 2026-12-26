@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital sign-up · HealthBridge</title>
+  <link rel="stylesheet" href="hospital.css">
+</head>
+<body>
+  <main>
+    <h1>Register a hospital</h1>
+    <p class="hint">After you sign up, an administrator checks and approves the hospital before it can post blood requests.</p>
+
+    <form id="signupForm" novalidate>
+      <fieldset>
+        <div class="field">
+          <label for="hospital_name">Hospital name</label>
+          <input id="hospital_name" name="hospital_name" maxlength="150" required autocomplete="organization">
+          <small class="field-error" data-for="hospital_name"></small>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" maxlength="30" required autocomplete="username">
+            <small class="field-error" data-for="username"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" maxlength="100" required autocomplete="email">
+            <small class="field-error" data-for="email"></small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" maxlength="64" required autocomplete="new-password">
+            <small class="field-error" data-for="password"></small>
+          </div>
+          <div class="field">
+            <label for="password2">Repeat password</label>
+            <input id="password2" name="password2" type="password" maxlength="64" required autocomplete="new-password">
+            <small class="field-error" data-for="password2"></small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="telephone">Phone <span class="optional">(optional)</span></label>
+            <input id="telephone" name="telephone" type="tel" maxlength="30" autocomplete="tel">
+            <small class="field-error" data-for="telephone"></small>
+          </div>
+          <div class="field">
+            <label for="webpage">Website <span class="optional">(optional)</span></label>
+            <input id="webpage" name="webpage" type="url" maxlength="255" placeholder="https://" autocomplete="url">
+            <small class="field-error" data-for="webpage"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">Address</label>
+          <input id="address" name="address" maxlength="150" required autocomplete="street-address">
+          <small class="field-error" data-for="address"></small>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" name="city" maxlength="50" required autocomplete="address-level2">
+            <small class="field-error" data-for="city"></small>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input id="country" name="country" maxlength="50" required value="Greece" autocomplete="country-name">
+            <small class="field-error" data-for="country"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <button type="submit">Sign up</button>
+      <p id="formMessage" class="form-message" role="status"></p>
+    </form>
+  </main>
+
+  <script src="js/hospitalRules.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

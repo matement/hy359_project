@@ -43,6 +43,19 @@ PowerShell: `$env:DB_PORT="3307"; npm run db:reset`. Mac/Linux: `DB_PORT=3307 np
 `db:reset` and `db:seed` refuse to run unless `DB_HOST` is this computer (`localhost`, `127.0.0.1` or `::1`),
 and `db:reset` only ever drops the database `HY359_2026`.
 
+## Running the pages (temporary)
+
+Until the main `server.js` (A1) exists, Person B's pages run on a small dev server:
+
+```
+npm run dev        # http://localhost:3000/hospital/signup.html and /hospital/profile.html
+```
+
+Login is still **fake** (`middleware/auth.js`): every request acts as hospital 1.
+To act as another, e.g. the not-approved `patras_hill` (id 7):
+PowerShell `$env:FAKE_HOSPITAL_ID="7"; npm run dev`, Mac/Linux `FAKE_HOSPITAL_ID=7 npm run dev`.
+Geocoding is fake too (`services/geocode.js`): every address gets the same point in Heraklion.
+
 ## Test accounts
 
 | Account | Username | Password |
@@ -81,6 +94,10 @@ Never compare passwords in SQL (`WHERE password = ?`), as the course code did.
 | `db/check.js` | `npm run db:check` |
 | `db/passwords.js` | `hashPassword`, `verifyPassword` |
 | `db/bloodTypes.js` | Which blood groups can give to which |
+| `routes/hospitals.js` | B2: `POST /api/hospitals`, `GET`/`PATCH /api/hospitals/me` |
+| `public/hospital/` | Hospital sign-up and profile pages; `js/hospitalRules.js` holds the validation used by both browser and server |
+| `middleware/auth.js`, `middleware/errors.js`, `services/geocode.js` | Temporary fakes until A's real versions |
+| `dev-server.js` | `npm run dev`, temporary until `server.js` |
 | `course_db/` | The original course code, kept unchanged for reference |
 | `docs/schema-changes.md` | Every change to the course database, for the report |
 | `docs/ready-made.md` | Ready-made code and AI help, declared |
